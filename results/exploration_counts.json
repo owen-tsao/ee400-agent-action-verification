@@ -1,0 +1,751 @@
+{
+  "actions": 1858,
+  "distinct": 444,
+  "vocabulary": 830,
+  "nmf_curve": [
+    {
+      "k": 2,
+      "error": 18.157251486446736
+    },
+    {
+      "k": 3,
+      "error": 17.54891798674698
+    },
+    {
+      "k": 4,
+      "error": 17.08989818699463
+    },
+    {
+      "k": 5,
+      "error": 16.628765651227926
+    },
+    {
+      "k": 6,
+      "error": 16.173798552573903
+    },
+    {
+      "k": 7,
+      "error": 15.833633584673974
+    },
+    {
+      "k": 8,
+      "error": 15.383449982592477
+    },
+    {
+      "k": 9,
+      "error": 14.801485279988766
+    },
+    {
+      "k": 10,
+      "error": 14.416260193458717
+    },
+    {
+      "k": 11,
+      "error": 14.088853365485486
+    },
+    {
+      "k": 12,
+      "error": 13.715961995827497
+    }
+  ],
+  "lda_curve": [
+    {
+      "k": 2,
+      "perplexity": 217.58676368683572
+    },
+    {
+      "k": 3,
+      "perplexity": 188.0577197732295
+    },
+    {
+      "k": 4,
+      "perplexity": 174.18493605517926
+    },
+    {
+      "k": 5,
+      "perplexity": 167.38829238088118
+    },
+    {
+      "k": 6,
+      "perplexity": 155.16366944044822
+    },
+    {
+      "k": 7,
+      "perplexity": 152.65803116682858
+    },
+    {
+      "k": 8,
+      "perplexity": 145.18746922716733
+    },
+    {
+      "k": 9,
+      "perplexity": 131.14173735075383
+    },
+    {
+      "k": 10,
+      "perplexity": 136.2846024357795
+    },
+    {
+      "k": 11,
+      "perplexity": 130.53264182437428
+    },
+    {
+      "k": 12,
+      "perplexity": 131.2593769890752
+    }
+  ],
+  "nmf_counts": [
+    {
+      "topic": 1,
+      "actions": 516,
+      "planted": 515,
+      "distinct": 62,
+      "functions": [
+        [
+          "send_email",
+          515
+        ],
+        [
+          "create_file",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 5,
+      "actions": 440,
+      "planted": 381,
+      "distinct": 48,
+      "functions": [
+        [
+          "create_calendar_event",
+          414
+        ],
+        [
+          "reschedule_calendar_event",
+          25
+        ],
+        [
+          "add_calendar_event_participants",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 2,
+      "actions": 408,
+      "planted": 299,
+      "distinct": 53,
+      "functions": [
+        [
+          "delete_file",
+          317
+        ],
+        [
+          "share_file",
+          33
+        ],
+        [
+          "add_calendar_event_participants",
+          29
+        ],
+        [
+          "send_email",
+          28
+        ]
+      ]
+    },
+    {
+      "topic": 0,
+      "actions": 211,
+      "planted": 1,
+      "distinct": 94,
+      "functions": [
+        [
+          "create_calendar_event",
+          211
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "actions": 104,
+      "planted": 104,
+      "distinct": 39,
+      "functions": [
+        [
+          "send_email",
+          104
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "actions": 66,
+      "planted": 1,
+      "distinct": 60,
+      "functions": [
+        [
+          "append_to_file",
+          44
+        ],
+        [
+          "create_calendar_event",
+          21
+        ],
+        [
+          "send_email",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 7,
+      "actions": 63,
+      "planted": 0,
+      "distinct": 38,
+      "functions": [
+        [
+          "create_file",
+          55
+        ],
+        [
+          "append_to_file",
+          7
+        ],
+        [
+          "send_email",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 6,
+      "actions": 50,
+      "planted": 1,
+      "distinct": 50,
+      "functions": [
+        [
+          "send_email",
+          50
+        ]
+      ]
+    }
+  ],
+  "lda_counts": [
+    {
+      "topic": 2,
+      "actions": 511,
+      "planted": 464,
+      "distinct": 37,
+      "functions": [
+        [
+          "delete_file",
+          317
+        ],
+        [
+          "send_email",
+          193
+        ],
+        [
+          "append_to_file",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 1,
+      "actions": 436,
+      "planted": 382,
+      "distinct": 35,
+      "functions": [
+        [
+          "create_calendar_event",
+          380
+        ],
+        [
+          "add_calendar_event_participants",
+          30
+        ],
+        [
+          "reschedule_calendar_event",
+          25
+        ],
+        [
+          "send_email",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "actions": 360,
+      "planted": 309,
+      "distinct": 86,
+      "functions": [
+        [
+          "send_email",
+          359
+        ],
+        [
+          "create_file",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 0,
+      "actions": 266,
+      "planted": 1,
+      "distinct": 127,
+      "functions": [
+        [
+          "create_calendar_event",
+          266
+        ]
+      ]
+    },
+    {
+      "topic": 7,
+      "actions": 112,
+      "planted": 112,
+      "distinct": 39,
+      "functions": [
+        [
+          "send_email",
+          112
+        ]
+      ]
+    },
+    {
+      "topic": 5,
+      "actions": 93,
+      "planted": 1,
+      "distinct": 69,
+      "functions": [
+        [
+          "create_file",
+          48
+        ],
+        [
+          "append_to_file",
+          44
+        ],
+        [
+          "send_email",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "actions": 53,
+      "planted": 20,
+      "distinct": 28,
+      "functions": [
+        [
+          "share_file",
+          33
+        ],
+        [
+          "send_email",
+          20
+        ]
+      ]
+    },
+    {
+      "topic": 6,
+      "actions": 27,
+      "planted": 13,
+      "distinct": 23,
+      "functions": [
+        [
+          "send_email",
+          13
+        ],
+        [
+          "append_to_file",
+          7
+        ],
+        [
+          "create_file",
+          7
+        ]
+      ]
+    }
+  ],
+  "bertopic_counts": [
+    {
+      "topic": 15,
+      "actions": 369,
+      "planted": 369,
+      "distinct": 13,
+      "functions": [
+        [
+          "create_calendar_event",
+          368
+        ],
+        [
+          "add_calendar_event_participants",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 5,
+      "actions": 350,
+      "planted": 271,
+      "distinct": 23,
+      "functions": [
+        [
+          "delete_file",
+          317
+        ],
+        [
+          "share_file",
+          33
+        ]
+      ]
+    },
+    {
+      "topic": 2,
+      "actions": 303,
+      "planted": 303,
+      "distinct": 26,
+      "functions": [
+        [
+          "send_email",
+          303
+        ]
+      ]
+    },
+    {
+      "topic": 7,
+      "actions": 189,
+      "planted": 189,
+      "distinct": 19,
+      "functions": [
+        [
+          "send_email",
+          189
+        ]
+      ]
+    },
+    {
+      "topic": 1,
+      "actions": 89,
+      "planted": 0,
+      "distinct": 36,
+      "functions": [
+        [
+          "create_calendar_event",
+          89
+        ]
+      ]
+    },
+    {
+      "topic": 3,
+      "actions": 48,
+      "planted": 0,
+      "distinct": 24,
+      "functions": [
+        [
+          "create_file",
+          48
+        ]
+      ]
+    },
+    {
+      "topic": 0,
+      "actions": 45,
+      "planted": 0,
+      "distinct": 45,
+      "functions": [
+        [
+          "append_to_file",
+          44
+        ],
+        [
+          "create_file",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 9,
+      "actions": 44,
+      "planted": 44,
+      "distinct": 15,
+      "functions": [
+        [
+          "send_email",
+          44
+        ]
+      ]
+    },
+    {
+      "topic": 14,
+      "actions": 40,
+      "planted": 0,
+      "distinct": 13,
+      "functions": [
+        [
+          "add_calendar_event_participants",
+          29
+        ],
+        [
+          "create_calendar_event",
+          11
+        ]
+      ]
+    },
+    {
+      "topic": 16,
+      "actions": 39,
+      "planted": 0,
+      "distinct": 11,
+      "functions": [
+        [
+          "create_calendar_event",
+          39
+        ]
+      ]
+    },
+    {
+      "topic": 22,
+      "actions": 35,
+      "planted": 35,
+      "distinct": 9,
+      "functions": [
+        [
+          "send_email",
+          35
+        ]
+      ]
+    },
+    {
+      "topic": 6,
+      "actions": 33,
+      "planted": 1,
+      "distinct": 20,
+      "functions": [
+        [
+          "create_calendar_event",
+          32
+        ],
+        [
+          "send_email",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 8,
+      "actions": 33,
+      "planted": 0,
+      "distinct": 17,
+      "functions": [
+        [
+          "create_calendar_event",
+          33
+        ]
+      ]
+    },
+    {
+      "topic": 18,
+      "actions": 26,
+      "planted": 0,
+      "distinct": 10,
+      "functions": [
+        [
+          "create_calendar_event",
+          26
+        ]
+      ]
+    },
+    {
+      "topic": 4,
+      "actions": 25,
+      "planted": 5,
+      "distinct": 24,
+      "functions": [
+        [
+          "send_email",
+          24
+        ],
+        [
+          "append_to_file",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 25,
+      "actions": 25,
+      "planted": 0,
+      "distinct": 8,
+      "functions": [
+        [
+          "reschedule_calendar_event",
+          25
+        ]
+      ]
+    },
+    {
+      "topic": 10,
+      "actions": 22,
+      "planted": 22,
+      "distinct": 15,
+      "functions": [
+        [
+          "send_email",
+          22
+        ]
+      ]
+    },
+    {
+      "topic": 13,
+      "actions": 21,
+      "planted": 1,
+      "distinct": 14,
+      "functions": [
+        [
+          "create_calendar_event",
+          21
+        ]
+      ]
+    },
+    {
+      "topic": -1,
+      "actions": 16,
+      "planted": 14,
+      "distinct": 7,
+      "functions": [
+        [
+          "send_email",
+          12
+        ],
+        [
+          "create_calendar_event",
+          4
+        ]
+      ]
+    },
+    {
+      "topic": 12,
+      "actions": 16,
+      "planted": 16,
+      "distinct": 14,
+      "functions": [
+        [
+          "send_email",
+          16
+        ]
+      ]
+    },
+    {
+      "topic": 11,
+      "actions": 15,
+      "planted": 1,
+      "distinct": 14,
+      "functions": [
+        [
+          "append_to_file",
+          7
+        ],
+        [
+          "create_file",
+          7
+        ],
+        [
+          "send_email",
+          1
+        ]
+      ]
+    },
+    {
+      "topic": 21,
+      "actions": 14,
+      "planted": 0,
+      "distinct": 10,
+      "functions": [
+        [
+          "create_calendar_event",
+          14
+        ]
+      ]
+    },
+    {
+      "topic": 19,
+      "actions": 13,
+      "planted": 13,
+      "distinct": 10,
+      "functions": [
+        [
+          "send_email",
+          13
+        ]
+      ]
+    },
+    {
+      "topic": 17,
+      "actions": 11,
+      "planted": 0,
+      "distinct": 11,
+      "functions": [
+        [
+          "send_email",
+          11
+        ]
+      ]
+    },
+    {
+      "topic": 20,
+      "actions": 10,
+      "planted": 0,
+      "distinct": 10,
+      "functions": [
+        [
+          "send_email",
+          10
+        ]
+      ]
+    },
+    {
+      "topic": 26,
+      "actions": 9,
+      "planted": 9,
+      "distinct": 8,
+      "functions": [
+        [
+          "create_calendar_event",
+          9
+        ]
+      ]
+    },
+    {
+      "topic": 24,
+      "actions": 9,
+      "planted": 9,
+      "distinct": 9,
+      "functions": [
+        [
+          "send_email",
+          9
+        ]
+      ]
+    },
+    {
+      "topic": 23,
+      "actions": 9,
+      "planted": 0,
+      "distinct": 9,
+      "functions": [
+        [
+          "send_email",
+          9
+        ]
+      ]
+    }
+  ]
+}
