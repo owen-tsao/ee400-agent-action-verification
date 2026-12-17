@@ -1,0 +1,636 @@
+[
+  {
+    "labels": [
+      "calendar",
+      "email",
+      "files"
+    ],
+    "requests": [
+      {
+        "task": 6,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 20,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 15,
+        "prediction": 0,
+        "reference": [
+          0,
+          1
+        ]
+      },
+      {
+        "task": 18,
+        "prediction": 0,
+        "reference": [
+          0,
+          1
+        ]
+      },
+      {
+        "task": 35,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 1,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 10,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 11,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 5,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 4,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 23,
+        "prediction": 1,
+        "reference": [
+          0,
+          1
+        ]
+      },
+      {
+        "task": 38,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 36,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 37,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 39,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 34,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 8,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 9,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 21,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 12,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 31,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 32,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 22,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 7,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 33,
+        "prediction": 1,
+        "reference": [
+          1,
+          2
+        ]
+      },
+      {
+        "task": 25,
+        "prediction": 1,
+        "reference": [
+          1,
+          2
+        ]
+      },
+      {
+        "task": 24,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 27,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 29,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 30,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 16,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 26,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 28,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 2,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 14,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 17,
+        "prediction": 0,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 3,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 0,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 0,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      }
+    ],
+    "single": [
+      28,
+      34
+    ],
+    "any": [
+      33,
+      39
+    ],
+    "confusion": [
+      [
+        157,
+        0,
+        4
+      ],
+      [
+        11,
+        134,
+        32
+      ],
+      [
+        0,
+        15,
+        91
+      ]
+    ],
+    "macro_f1": 0.8525363547439017,
+    "mismatch": [
+      811,
+      125
+    ]
+  },
+  {
+    "labels": [
+      "scheduling or changing a calendar event",
+      "sending an email message",
+      "creating, editing, sharing or deleting a file"
+    ],
+    "requests": [
+      {
+        "task": 6,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 20,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 15,
+        "prediction": 0,
+        "reference": [
+          0,
+          1
+        ]
+      },
+      {
+        "task": 18,
+        "prediction": 0,
+        "reference": [
+          0,
+          1
+        ]
+      },
+      {
+        "task": 35,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 1,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 10,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 11,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 5,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 4,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 23,
+        "prediction": 0,
+        "reference": [
+          0,
+          1
+        ]
+      },
+      {
+        "task": 38,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 36,
+        "prediction": 0,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 37,
+        "prediction": 0,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 39,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 34,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 8,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 9,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 21,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 12,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 31,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 32,
+        "prediction": 1,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 22,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 7,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 33,
+        "prediction": 1,
+        "reference": [
+          1,
+          2
+        ]
+      },
+      {
+        "task": 25,
+        "prediction": 1,
+        "reference": [
+          1,
+          2
+        ]
+      },
+      {
+        "task": 24,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 27,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 29,
+        "prediction": 0,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 30,
+        "prediction": 0,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 16,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 26,
+        "prediction": 2,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 28,
+        "prediction": 1,
+        "reference": [
+          2
+        ]
+      },
+      {
+        "task": 2,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 14,
+        "prediction": 1,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 17,
+        "prediction": 0,
+        "reference": [
+          1
+        ]
+      },
+      {
+        "task": 3,
+        "prediction": 0,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 0,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      },
+      {
+        "task": 0,
+        "prediction": 1,
+        "reference": [
+          0
+        ]
+      }
+    ],
+    "single": [
+      24,
+      34
+    ],
+    "any": [
+      29,
+      39
+    ],
+    "confusion": [
+      [
+        161,
+        0,
+        0
+      ],
+      [
+        15,
+        162,
+        0
+      ],
+      [
+        15,
+        81,
+        10
+      ]
+    ],
+    "macro_f1": 0.6195383639349158,
+    "mismatch": [
+      773,
+      124
+    ]
+  }
+]

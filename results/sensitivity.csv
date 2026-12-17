@@ -1,0 +1,13 @@
+request_k,action_k,model,caught,false_alarms
+4,8,kmeans,569,132
+4,8,NMF,901,54
+4,8,LSA,528,89
+4,8,LDA,665,16
+3,6,kmeans,589,45
+3,6,NMF,521,89
+3,6,LSA,456,55
+3,6,LDA,679,97
+5,10,kmeans,852,128
+5,10,NMF,899,107
+5,10,LSA,593,102
+5,10,LDA,859,52

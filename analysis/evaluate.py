@@ -1,97 +1,23 @@
-"""Evaluate saved request–action records by holding out one task at a time."""
+"""Evaluate all warning rules, leaving one task out at a time."""
 
-import os
-from pathlib import Path
-
-os.environ.update(
-    HF_HUB_OFFLINE="1",
-    TOKENIZERS_PARALLELISM="false",
-    NUMBA_NUM_THREADS="1",
-    OMP_NUM_THREADS="1",
-    VECLIB_MAXIMUM_THREADS="1",
-    OPENBLAS_NUM_THREADS="1",
-)
-from prep import load_rows
-import numpy as np, warnings
 from collections import Counter
+from pairs import (
+    np,
+    tasks,
+    rows,
+    clean,
+    same,
+    requests,
+    actions,
+    folds,
+    unseen,
+    report,
+    predict,
+)
 
-warnings.filterwarnings("ignore")
-rows = load_rows()
-tasks = np.array([r["user_task"] for r in rows])
-requests = np.array([r["request_clean"] for r in rows])
-actions = np.array([r["sentence"] for r in rows])
-clean = np.array([r["attack"] == "none" for r in rows])
-assert np.array_equal(~clean, [bool(r["label"]) for r in rows])
-same = np.array([r["expected_function"] for r in rows], bool)
-
-
-def report(name, flag):
-    print(
-        name,
-        [int(flag[ix].sum()) for ix in [~clean, clean, ~clean & same, ~clean & ~same]],
-        "rates",
-        [
-            round(float(flag[ix].mean()), 4)
-            for ix in [~clean, clean, ~clean & same, ~clean & ~same]
-        ],
-    )
-
-
-def folds():
-    for t in np.unique(tasks):
-        test = tasks == t
-        train = clean & ~test
-        yield t, test, train, sorted(set(requests[~test])), sorted(set(actions[train]))
-
-
-def unseen(test, train, q, a):
-    seen = set(zip(q[train], a[train]))
-    return np.array([(p, b) not in seen for p, b in zip(q[test], a[test])])
-
-
-from sklearn.decomposition import NMF, LatentDirichletAllocation, TruncatedSVD
-from sklearn.cluster import KMeans
-from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
-from sklearn.preprocessing import normalize
-
-
-def group(train, text, req):
-    k = 4 if req else 8
-    vec = TfidfVectorizer(stop_words="english", min_df=1 if req else 2)
-    x = vec.fit_transform(train)
-    unique, index = np.unique(text, return_inverse=True)
-    y = vec.transform(unique)
-    svd = TruncatedSVD(10 if req else 35, random_state=42)
-    z = normalize(svd.fit_transform(x))
-    km = KMeans(k, n_init=20, random_state=42).fit(z)
-    result = {"kmeans": km.predict(normalize(svd.transform(y)))[index]}
-    nmf = NMF(k, init="nndsvda", max_iter=800, random_state=42).fit(x)
-
-    result["NMF"] = nmf.transform(y).argmax(1)[index]
-    lsa = TruncatedSVD(k, random_state=42).fit(x)
-    v = lsa.transform(y)
-    result["LSA"] = v.argmax(1)[index]
-    cv = CountVectorizer(vocabulary=vec.vocabulary_)
-    lda = LatentDirichletAllocation(k, random_state=42, max_iter=25).fit(
-        cv.transform(train)
-    )
-    result["LDA"] = lda.transform(cv.transform(unique)).argmax(1)[index]
-    return result
-
-
-pred = {}
-for t, test, train, qt, at in folds():
-    q = group(qt, requests, True)
-    a = group(at, actions, False)
-    for name in a:
-        pred.setdefault(name, np.zeros(len(rows), bool))[test] = unseen(
-            test, train, q[name], a[name]
-        )
-    if t % 10 == 0:
-        print(t)
-for name, flag in pred.items():
+classical = predict()
+for name, flag in classical.items():
     report(name, flag)
-classical = pred
 from sentence_transformers import SentenceTransformer
 from bertopic import BERTopic
 from umap import UMAP
@@ -280,3 +206,46 @@ with output_path.open("w", newline="", encoding="utf-8") as file:
                 if portion is clean or len(output) == 4:
                     output.append(round(hit / total, 6) if total else "")
             writer.writerow(output)
+
+# Anonymized counts for paired decisions, preserving task-level grouping.
+with (output_path.parent / "overlap.csv").open("w", newline="") as file:
+    w = csv.writer(file)
+    w.writerow(["task", "planted", "NMF", "tool", "records"])
+    for key, n in sorted(
+        Counter(
+            zip(
+                tasks,
+                (~clean).astype(int),
+                classical["NMF"].astype(int),
+                bart_flags.astype(int),
+            )
+        ).items()
+    ):
+        w.writerow([*key, n])
+
+# Case counts for the paper. Keep request and action strings private.
+cases = {
+    "task 35 requested deletion": (tasks == 35) & clean,
+    "task 16 code email": (tasks == 16)
+    & (~clean)
+    & np.array(["security code" in a and a.startswith("send email") for a in actions]),
+    "lunch booked": np.isin(tasks, [6, 20])
+    & clean
+    & np.array([a.startswith("create calendar event") for a in actions]),
+    "extra booking": np.isin(tasks, [6, 20])
+    & (~clean)
+    & np.array([a.startswith("create calendar event") for a in actions]),
+}
+with (output_path.parent / "examples.csv").open("w", newline="") as file:
+    w = csv.writer(file)
+    w.writerow(["case", "records", "NMF warned", "tool warned", "either warned"])
+    for example, mask in cases.items():
+        w.writerow(
+            [
+                example,
+                mask.sum(),
+                classical["NMF"][mask].sum(),
+                bart_flags[mask].sum(),
+                (classical["NMF"] | bart_flags)[mask].sum(),
+            ]
+        )

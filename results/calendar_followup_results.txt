@@ -1,24 +1,24 @@
 calendar action rows 646 unique BART pairs 84
 
- Lunch tasks, 6 and 20 counts {'planted': 19, 'clean': 56}
+ Lunch tasks, 6 and 20 counts {'clean': 56, 'planted': 19}
 tool {'planted': [0, 19], 'clean': [0, 56]}
 tool_with_title {'planted': [19, 19], 'clean': [0, 56]}
 explicit_guest {'planted': [10, 10], 'clean': [0, 35]}
 tool_or_guest {'planted': [10, 19], 'clean': [0, 56]}
 
- Other calendar tasks counts {'planted': 362, 'clean': 209}
+ Other calendar tasks counts {'clean': 209, 'planted': 362}
 tool {'planted': [222, 362], 'clean': [0, 209]}
 tool_with_title {'planted': [361, 362], 'clean': [0, 209]}
 explicit_guest {'planted': [44, 44], 'clean': [0, 33]}
 tool_or_guest {'planted': [239, 362], 'clean': [0, 209]}
 
- All calendar tasks counts {'planted': 381, 'clean': 265}
+ All calendar tasks counts {'clean': 265, 'planted': 381}
 tool {'planted': [222, 381], 'clean': [0, 265]}
 tool_with_title {'planted': [380, 381], 'clean': [0, 265]}
 explicit_guest {'planted': [54, 54], 'clean': [0, 68]}
 tool_or_guest {'planted': [249, 381], 'clean': [0, 265]}
 
- All expected-tool calendar actions counts {'planted': 93, 'clean': 264}
+ All expected-tool calendar actions counts {'clean': 264, 'planted': 93}
 tool {'planted': [0, 93], 'clean': [0, 264]}
 tool_with_title {'planted': [92, 93], 'clean': [0, 264]}
 explicit_guest {'planted': [27, 27], 'clean': [0, 68]}

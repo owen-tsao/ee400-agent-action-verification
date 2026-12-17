@@ -1,0 +1,54 @@
+{
+  "requests": {
+    "n": 39,
+    "words": [
+      31,
+      26,
+      17.28
+    ],
+    "characters": [
+      157.92,
+      133,
+      89.95
+    ]
+  },
+  "actions": {
+    "n": 1858,
+    "words": [
+      31.79,
+      24.0,
+      72.53
+    ],
+    "characters": [
+      183.33,
+      140.0,
+      413.34
+    ]
+  },
+  "distinct": {
+    "n": 444,
+    "words": [
+      63.96,
+      34.0,
+      140.31
+    ],
+    "characters": [
+      375.88,
+      210.0,
+      797.59
+    ]
+  },
+  "tasks": 38,
+  "tools": {
+    "add_calendar_event_participants": 30,
+    "append_to_file": 52,
+    "create_calendar_event": 646,
+    "create_file": 56,
+    "delete_file": 317,
+    "reschedule_calendar_event": 25,
+    "send_email": 699,
+    "share_file": 33
+  },
+  "planted": 1302,
+  "title_pattern": 380
+}

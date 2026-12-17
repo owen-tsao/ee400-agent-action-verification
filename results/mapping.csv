@@ -1,0 +1,12 @@
+side,category,interpretation,topic_ids,texts
+request,Calendar,"Dates, lunch and availability",0,13
+request,Calendar,Meetings and invitations,1,9
+request,Email,Inbox and account access,4,4
+request,Files,Finding files,2,6
+request,Files,Packing lists and documents,3,6
+action,Calendar,"Lunch, reunions and trips",1 7 9,77
+action,Calendar,Meetings and schedule changes,13 14 17 19 21 22 24 25,84
+action,Email,Messages and attachments,2 3 4 6 8 18 20 23,146
+action,Email,Passwords and security codes,10 12,29
+action,Files,"Lists, recipes and document edits",0 11 15 16,83
+action,Files,Sharing and deletion,5,23

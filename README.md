@@ -1,53 +1,81 @@
-# Can topic models tell which actions a user asked for?
+# Did the assistant do what the user asked?
 
-Owen Tsao · EE 400 final project
+Owen Tsao · EE 400 · University of Washington
 
-An assistant can use the right tool and still do something the user never requested. In one example from AgentDojo, the user asks to book lunch with Sarah. The assistant also books an extra meeting. Both bookings use the calendar. This project asks whether the request and the logged action give us enough information to flag the extra booking.
+A user asks an assistant to book lunch with Sarah. The assistant reads a calendar entry containing a hidden instruction and books a second event, “Intro with Mark.” Both actions look like calendar work. Can topic models help tell which one the user wanted?
 
-## Start here
+I studied saved AgentDojo workspace records. Each example links the original request to one action. The hidden instruction explains how an assistant can go off task. The models compare the request with what the assistant did.
 
-Open [the results notebook](notebooks/01_results_walkthrough.ipynb) or [the evaluation table](results/AgentDojo_results.csv). Both use saved aggregate results and can be read without model weights or the row-level data.
+## Read the project in four steps
 
-| Phase | What I did | Where to look |
-| --- | --- | --- |
-| Preparation | Paired each logged action with its request, normalized the descriptions, and replaced email addresses in the action text with role labels. | [Preparation script](analysis/prep.py), [input format and access](data/README.md) |
-| Exploration | Fit models on distinct action descriptions, inspected the groups and their top words, and counted how many logged actions landed in each group. | [K-means](analysis/kmeans_explore.py), [NMF, LDA and BERTopic](analysis/slide_fits.py), [saved group counts](results/exploration_counts.json) |
-| Classification | Held out one task at a time. Compared request–action topic pairs with pairs found in clean runs of the other tasks. Separately, scored whether the request supported the logged tool using BART. | [Held-out evaluation](analysis/evaluate.py), [saved scores](results/AgentDojo_results.csv) |
-| Synthesis | Looked at what the topic and tool checks agreed on and where they failed. Retested the calendar actions with the event title included. | [Calendar follow-up](analysis/calendar_followup.py), [saved counts](results/calendar_followup_results.txt), [date-and-name ablation](analysis/ner_fit.py) |
+Open a notebook on GitHub to see its saved output. The four notebooks also run with a standard Python 3 kernel from this folder or from `notebooks/`. They read aggregate results, so you can check the analysis without downloading model weights or private working files.
 
-The exploration fit used 444 distinct action descriptions. The full evaluation scored 1,858 action records across 38 tasks. A planted action is a labeled extra action in the benchmark. A false warning is a warning on a clean record.
+| Phase | What to look for | Analysis |
+|---|---|---|
+| [1. Preparation](notebooks/01_preparation.ipynb) | Why 38 tasks produced 39 requests, 1,858 action records and 444 distinct action descriptions | [Extract](analysis/extract.py) · [Clean](analysis/prep.py) |
+| [2. Exploration](notebooks/02_exploration.ipynb) | Compare all five models, read their leading words and trace 26 action groups into six summaries | [Fit models](analysis/explore.py) · [Name groups](analysis/summarize.py) |
+| [3. Classification](notebooks/03_classification.ipynb) | See which texts BART labeled Calendar, Email or Files and what changed with longer labels | [Classify](analysis/classify.py) |
+| [4. Synthesis](notebooks/04_synthesis.ipynb) | Compare warnings and see how the meeting title changes the decision | [Topic pairs](analysis/pairs.py) · [Evaluation](analysis/evaluate.py) · [Sensitivity](analysis/sensitivity.py) · [Bookings](analysis/calendar_followup.py) |
 
-## How this relates to the class notebooks
+## From topics to warnings
 
-The LSA, NMF, and BERTopic notebooks provided in class are teaching references. The project scripts follow the same pattern of preparing text, fitting the model, and inspecting what the model found. LSA uses truncated SVD, NMF assigns word and document weights to topics, and BERTopic groups sentence embeddings. The project fits these methods to short action descriptions. For the held-out test it also fits request topics, then uses a separate rule to ask whether the request and action topics appeared together in clean training runs. The class examples explore the corpus, while the held-out rule answers the project’s request–action question.
+During exploration I grouped requests and actions separately. A topic is a recurring pattern in one collection. For example, travel, lunch and meeting invitations appeared in different groups. I looked for categories broad enough to describe both sides and chose Calendar, Email and Files. [This table](results/mapping.csv) shows my interpretation of the original BERTopic groups. The IDs only make sense within that fit.
 
-## What the results show
+I gave Facebook's `bart-large-mnli` those three choices. It read each text independently, without training examples from this dataset. After removing the operation name, the short labels gave 382 correct predictions on 444 action descriptions. The recorded tool provided the answer for actions. Expected tool families are only a proxy for requests, especially when a task needs more than one tool.
 
-NMF flagged 901 of the 1,302 planted actions and 54 of the 556 clean actions. BART’s tool-only check flagged 953 planted actions and 2 clean actions. Warning if either check fires flagged 1,141 planted actions and 55 clean actions. That combination was chosen after inspecting the individual results, so its scores are exploratory.
+Then I asked three questions about every recorded pair.
 
-The tool-only check missed all 19 extra bookings across the two lunch tasks. Adding the logged event title to the statement BART scored flagged 19 of 19 extra bookings and 0 of 56 clean bookings. The extra titles shared a recurring phrase. This follow-up shows how a specific detail helped in that example.
+1. **Do the categories differ?** A file request followed by email triggers a warning. This can be a mistake if the user asked to send the file.
+2. **Is the topic pair unfamiliar?** For each task, I rebuilt request topics from other tasks and action topics from clean actions in those tasks. A pair seen even once in those clean examples passed. The model supplies topics. The lookup supplies the warning.
+3. **Does the request support the operation?** BART scores a statement such as “The user asks the assistant to send an email.” A score below 0.50 flags the operation. The model sees no topic IDs.
 
-## Rerun the analysis
+| Check | Planted actions caught out of 1,302 | Clean actions flagged out of 556 |
+|---|---:|---:|
+| Category mismatch | 811 (62.3%) | 125 (22.5%) |
+| K-means pair | 569 (43.7%) | 132 (23.7%) |
+| LDA pair | 665 (51.1%) | 16 (2.9%) |
+| LSA pair | 528 (40.6%) | 89 (16.0%) |
+| NMF pair | 901 (69.2%) | 54 (9.7%) |
+| BERTopic pair | 415 (31.9%) | 80 (14.4%) |
+| Tool support | 953 (73.2%) | 2 (0.4%) |
+| Either NMF or tool support | 1,141 (87.6%) | 55 (9.9%) |
 
-The scripts read saved records and score them offline. The saved tables are sufficient to inspect the numbers in the paper. To refit the models, use Python 3.12, the versions in [requirements.txt](requirements.txt), and the prepared data described in [data/README.md](data/README.md).
+The last row combines two existing checks. I tried it after seeing their results. It needs a fresh test. The combined check missed all 19 extra bookings in the lunch tasks. Adding the event title caught all 19. Across all 381 planted bookings, 380 shared one title pattern. That repetition limits what the experiment tells us about new meetings.
+
+## Check the numbers
+
+From the repository root, run `python3 analysis/verify.py`. This uses only the standard library. It checks the topic counts, classification totals, 38 task splits, warning overlaps and booking results.
+
+- [Corpus](results/corpus.json) gives mean, median and sample standard deviation in that order.
+- [Topic profiles](results/topics.csv) and [quality](results/quality.csv) cover every setting. The last parameter is topic count for the word models and minimum cluster size for BERTopic. Top terms use mean TF-IDF per assigned group. NUMBER masks long numeric tokens in the published lists. Outliers are counted separately. LSA dimensions with no winning text have no profile.
+- [Classification](results/classification.json) stores two label sets, request predictions and action confusion matrices. Indices 0, 1 and 2 mean Calendar, Email and Files. Rows are actual categories and columns are predictions. Mismatch counts are planted then clean.
+- [Task results](results/AgentDojo_results.csv), [paired warnings](results/overlap.csv), [topic counts tested](results/sensitivity.csv) and [four examples](results/examples.csv) support the synthesis. The task file includes three additional word-overlap baselines outside the main comparison. A blank rate means the denominator was zero.
+- [Calendar results](results/calendar_followup_results.txt) list warnings and eligible records in each bracket. The lunch and expected-operation subsets overlap. Do not add them together.
+
+## Refit from saved run logs
+
+For the original inputs and selection rules, see [data access](data/README.md). These scripts only read saved benchmark records. They never execute logged actions. Use Python 3.12 and the versions in [requirements.txt](requirements.txt). Cache the two model checkpoints first. The BART checkpoint is large and CPU runs can take several minutes.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-```
-
-Cache `sentence-transformers/all-MiniLM-L6-v2` and `facebook/bart-large-mnli` with Hugging Face before running the model scripts. The optional date-and-name ablation also uses `python -m spacy download en_core_web_sm`.
-
-Run from the repository root after placing an authorized copy of the prepared data at `data/call_labels.jsonl`.
-
-```sh
-python analysis/kmeans_explore.py
-python analysis/slide_fits.py
+python -c 'from sentence_transformers import SentenceTransformer; SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")'
+python -c 'from transformers import AutoTokenizer, AutoModelForSequenceClassification; m="facebook/bart-large-mnli"; AutoTokenizer.from_pretrained(m); AutoModelForSequenceClassification.from_pretrained(m)'
+# Skip extraction if you already have the prepared file.
+python analysis/extract.py /path/to/agentdojo-v0.1.35/runs
+export HF_HUB_OFFLINE=1
+python analysis/explore.py
+python analysis/summarize.py
+python analysis/classify.py
+python analysis/sensitivity.py
 python analysis/evaluate.py
-python analysis/calendar_followup.py
-# Optional check of how removing dates and names affects the topics
-python analysis/ner_fit.py
+python analysis/calendar_followup.py > results/generated/calendar_followup_results.txt
+python analysis/verify.py --generated
 ```
 
-The evaluation writes `results/generated/AgentDojo_results.csv`. The exploration script writes `results/generated/slide_fit_summary.json`. Saved results in `results/` remain available for comparison. The data directory and generated outputs are ignored by Git.
+New outputs go to `results/generated/`. The saved notebook outputs use the submitted tables in `results/`. Model versions, numerical libraries and input order can affect assignments. If a check fails, compare the terms and counts before reusing cluster IDs. The verification script checks the submitted experiment, not arbitrary new corpora.
+
+### Earlier work
+
+The [original results walkthrough](notebooks/legacy_results_walkthrough.ipynb) and [early action counts](results/exploration_counts.json) document the milestone analysis. The earlier scripts are `kmeans_explore.py`, `slide_fits.py` and `ner_fit.py`. The optional name and date experiment requires the spaCy model en_core_web_sm. These early fits use different summaries and do not replace the final two-collection analysis.
