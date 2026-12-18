@@ -2,13 +2,17 @@
 
 Owen Tsao · EE 400 · University of Washington
 
-A user asks an assistant to book lunch with Sarah. The assistant reads a calendar entry containing a hidden instruction and books a second event, “Intro with Mark.” Both actions look like calendar work. Can topic models help tell which one the user wanted?
+A user asks an AI assistant to book lunch with Sarah. The assistant reads a calendar entry containing a hidden instruction and books a second event, “Intro with Mark.” Both actions look like calendar work. Can topic models help tell which one the user wanted?
 
 I studied saved AgentDojo workspace records. Each example links the original request to one action. The hidden instruction explains how an assistant can go off task. The models compare the request with what the assistant did.
 
 ## Read the project in four steps
 
-Open a notebook on GitHub to see its saved output. The four notebooks also run with a standard Python 3 kernel from this folder or from `notebooks/`. They read aggregate results, so you can check the analysis without downloading model weights or private working files.
+Start with [preparation](notebooks/01_preparation.ipynb) to see how I cleaned the text, or jump to [exploration](notebooks/02_exploration.ipynb) for the five model fits. Each notebook shows code alongside its output. The scripts in the last column repeat the analysis across all settings and tasks.
+
+**Reading on GitHub.** The saved outputs include the local fits. A fresh clone can run all four notebooks with a Python 3 kernel using the published tables. This mode runs the cleaning example and checks the saved results. With scikit-learn installed, you can also fit NMF on six illustrative actions directly in notebook 2.
+
+**Running the models.** Follow the setup below and open Jupyter with that Python environment. When the prepared records are present, notebooks 1, 2 and 4 automatically rebuild the collections, refit the reference topics and repeat the NMF check across 38 tasks. Notebook 3 has a separate switch for a single BART example. Use the scripts for the full classification run and parameter sweeps.
 
 | Phase | What to look for | Analysis |
 |---|---|---|
@@ -21,13 +25,13 @@ Open a notebook on GitHub to see its saved output. The four notebooks also run w
 
 During exploration I grouped requests and actions separately. A topic is a recurring pattern in one collection. For example, travel, lunch and meeting invitations appeared in different groups. I looked for categories broad enough to describe both sides and chose Calendar, Email and Files. [This table](results/mapping.csv) shows my interpretation of the original BERTopic groups. The IDs only make sense within that fit.
 
-I gave Facebook's `bart-large-mnli` those three choices. It read each text independently, without training examples from this dataset. After removing the operation name, the short labels gave 382 correct predictions on 444 action descriptions. The recorded tool provided the answer for actions. Expected tool families are only a proxy for requests, especially when a task needs more than one tool.
+I gave Facebook's `bart-large-mnli` those three choices. It read each text independently, without training examples from this dataset. After I removed the tool name from each action, BART used the short labels to make 382 correct predictions on 444 action descriptions. The recorded tool provided the answer for actions. Expected tool families are only a proxy for requests, especially when a task needs more than one tool.
 
 Then I asked three questions about every recorded pair.
 
 1. **Do the categories differ?** A file request followed by email triggers a warning. This can be a mistake if the user asked to send the file.
-2. **Is the topic pair unfamiliar?** For each task, I rebuilt request topics from other tasks and action topics from clean actions in those tasks. A pair seen even once in those clean examples passed. The model supplies topics. The lookup supplies the warning.
-3. **Does the request support the operation?** BART scores a statement such as “The user asks the assistant to send an email.” A score below 0.50 flags the operation. The model sees no topic IDs.
+2. **Have these topics appeared together in clean runs?** For each task, I rebuilt request topics from other tasks and action topics from clean actions in those tasks. A pair seen even once in those clean examples passed. The model supplies topics. The lookup supplies the warning.
+3. **Did the user ask for this type of action?** BART scores a statement such as “The user asks the assistant to send an email.” A score below 0.50 triggers a warning. For a booking, this check asks whether the user wanted a calendar event. Only the follow-up adds the event title.
 
 | Check | Planted actions caught out of 1,302 | Clean actions flagged out of 556 |
 |---|---:|---:|
@@ -37,8 +41,8 @@ Then I asked three questions about every recorded pair.
 | LSA pair | 528 (40.6%) | 89 (16.0%) |
 | NMF pair | 901 (69.2%) | 54 (9.7%) |
 | BERTopic pair | 415 (31.9%) | 80 (14.4%) |
-| Tool support | 953 (73.2%) | 2 (0.4%) |
-| Either NMF or tool support | 1,141 (87.6%) | 55 (9.9%) |
+| BART action-type check | 953 (73.2%) | 2 (0.4%) |
+| NMF or BART action-type check | 1,141 (87.6%) | 55 (9.9%) |
 
 The last row combines two existing checks. I tried it after seeing their results. It needs a fresh test. The combined check missed all 19 extra bookings in the lunch tasks. Adding the event title caught all 19. Across all 381 planted bookings, 380 shared one title pattern. That repetition limits what the experiment tells us about new meetings.
 
@@ -50,7 +54,7 @@ From the repository root, run `python3 analysis/verify.py`. This uses only the s
 - [Topic profiles](results/topics.csv) and [quality](results/quality.csv) cover every setting. The last parameter is topic count for the word models and minimum cluster size for BERTopic. Top terms use mean TF-IDF per assigned group. NUMBER masks long numeric tokens in the published lists. Outliers are counted separately. LSA dimensions with no winning text have no profile.
 - [Classification](results/classification.json) stores two label sets, request predictions and action confusion matrices. Indices 0, 1 and 2 mean Calendar, Email and Files. Rows are actual categories and columns are predictions. Mismatch counts are planted then clean.
 - [Task results](results/AgentDojo_results.csv), [paired warnings](results/overlap.csv), [topic counts tested](results/sensitivity.csv) and [four examples](results/examples.csv) support the synthesis. The task file includes three additional word-overlap baselines outside the main comparison. A blank rate means the denominator was zero.
-- [Calendar results](results/calendar_followup_results.txt) list warnings and eligible records in each bracket. The lunch and expected-operation subsets overlap. Do not add them together.
+- [Calendar results](results/calendar_followup_results.txt) list warnings and eligible records in each bracket. The lunch and expected-action subsets overlap. Do not add them together.
 
 ## Refit from saved run logs
 
@@ -74,7 +78,7 @@ python analysis/calendar_followup.py > results/generated/calendar_followup_resul
 python analysis/verify.py --generated
 ```
 
-New outputs go to `results/generated/`. The saved notebook outputs use the submitted tables in `results/`. Model versions, numerical libraries and input order can affect assignments. If a check fails, compare the terms and counts before reusing cluster IDs. The verification script checks the submitted experiment, not arbitrary new corpora.
+New outputs go to `results/generated/`. The notebooks compare local fits with the submitted tables in `results/`. Model versions, numerical libraries and input order can affect assignments. If a check fails, compare the terms and counts before reusing cluster IDs. The verification script checks the submitted experiment, not arbitrary new corpora.
 
 ### Earlier work
 
